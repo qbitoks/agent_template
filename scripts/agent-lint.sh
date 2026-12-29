@@ -87,8 +87,8 @@ refs() { # mode(0|1|2) file
       while ((i = index(s, "`")) > 0) {
         s = substr(s, i + 1); j = index(s, "`"); if (!j) break
         t = substr(s, 1, j - 1); s = substr(s, j + 1)
-        if (t != "" && t !~ /[<>*?{}$|@;:=]|YYYY|NNNN/) {
-          if (lead_item && first) {
+        if (t != "" && t !~ /[<>*?{}$|@;:=]|YYYY|NNNN|\.\.\./) {
+          if (lead_item && first && (mode == 1 || index(t, "/") > 0 || t ~ /\.[A-Za-z0-9]+$/)) {
             print NR ":" t
           } else if (index(t, "/") > 0 && t !~ /^[ \t-]/ && t !~ / -/) {
             if (t !~ / / && t ~ /[^\/]\.(md|sh)$/) print NR ":" t

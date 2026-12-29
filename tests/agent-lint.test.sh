@@ -230,6 +230,8 @@ cat <<'EOF' > "$d/src/billing/AGENTS.md"
 ## Entry points
 - `src/billing/PaymentService.kt` — main entry
 - `src/billing/MissingEntry.kt` — stale path
+- `PaymentCoordinator` — bare symbol name should NOT be checked as path
+- `src/billing/.../Truncated.kt` — ellipsis path should NOT be checked as path
 ## Canonical example
 - `src/billing/MissingExample.kt` — stale example
 ## Structure (non-obvious parts only)
@@ -247,6 +249,13 @@ if grep -qF "./gradlew" "$TMP_ROOT/last.out"; then
   echo "FAIL: T17d Commands bullet falsely flagged as path"; fail=$((fail + 1))
 else
   echo "PASS: T17d Commands bullet not flagged as path"; pass=$((pass + 1))
+fi
+if grep -qE "PaymentCoordinator|Truncated\.kt" "$TMP_ROOT/last.out"; then
+  echo "FAIL: T17e bare symbol or ellipsis path falsely flagged as missing path"
+  sed 's/^/  | /' "$TMP_ROOT/last.out"
+  fail=$((fail + 1))
+else
+  echo "PASS: T17e bare symbol names and ellipsis paths not flagged as missing paths"; pass=$((pass + 1))
 fi
 
 # T18: Bootstrap state consistency (status: uninitialized vs active, <TBD>, PROJECT-OWNED BELOW)
