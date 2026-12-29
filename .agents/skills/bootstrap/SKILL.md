@@ -1,7 +1,8 @@
-# Playbook: bootstrap
-
-Trigger: the user starts or builds a project while `.agents/STATE.md` has `status: uninitialized`,
-or adopts this template in an existing repo.
+---
+name: bootstrap
+description: Initialize a new project while .agents/STATE.md has status uninitialized, or adopt agent_template in an existing repository.
+---
+# Skill: bootstrap
 
 1. **Understand.** Existing code: read only manifests and the top-level layout (`ls`, `package.json`,
    `build.gradle*`, `pom.xml`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `Podfile`, `.obsidian/`…).
@@ -30,7 +31,8 @@ or adopts this template in an existing repo.
    - `.agents/ignore.md`: add stack paths, drop patterns that hit real sources.
    - Stack-wide conventions (> 5 lines) → `.agents/rules/<topic>.md`, indexed in MAP.
 6. **Clean up:** replace `README.md` with the project's README. Delete what doesn't apply: Obsidian lines
-   in a Spring project, adapters for tools nobody uses, `.github/` when not on GitHub (run lint in your CI).
+   in a Spring project, unused tool adapters/configs/ignore files (e.g. `.claude/`, `.gemini/`,
+   `.aider*`, `.codeiumignore`, `.cursor*`), and `.github/` when not on GitHub (run lint in your CI).
 7. **Enable checks:** `git config core.hooksPath .githooks` (pre-commit runs agent-lint; with Husky or
    lefthook call `sh scripts/agent-lint.sh` from there). Run `sh scripts/agent-lint.sh --fix`; fix errors.
 8. **Record** the stack and layout choice in `.agents/DECISIONS.md`. Offer the commit `chore: bootstrap <project>`.

@@ -1,6 +1,8 @@
+---
+trigger: model_decision
+description: <when an agent must load this rule, e.g. "Editing any *.sql migration">
+---
 # Rule: <topic>
-
-Trigger: <when an agent must load this file, e.g. "editing any *.sql migration">
 
 - <rule> — <one-line why if non-obvious>
 

@@ -16,3 +16,7 @@ keep foundational ones (stack, layout) here however old. Parallel appends merge 
 2026-10-12 | ignore | Tool ignore files generated from .agents/ignore.md; .cursorignore = secrets only | hand-kept mirrors drifted; hard blocks hid lockfiles
 2026-10-12 | tooling | agent-lint runs from .githooks/pre-commit and CI | PowerShell has no sh on PATH, but git runs hooks with its own sh
 2026-10-12 | process | finish-task inlined into root AGENTS.md §5 | needed on every task: saves a read and removes a duplicate
+2026-12-29 | skills | Playbooks moved to .agents/skills/*/SKILL.md (Agent Skills standard) | native progressive disclosure in Codex/Cursor/Antigravity/Copilot/Gemini CLI; AGENTS.md §4 kept for others
+2026-12-29 | rules | .agents/rules/*.md carry YAML trigger: model_decision frontmatter | prevents Antigravity from auto-loading topic rules unconditionally
+2026-12-29 | adapters | Tool adapters and ignore files are opt-in; add .claude/settings.json and .gemini/settings.json | lets bootstrap drop unused tools, enforces Claude secret Read/Edit deny, gives Gemini CLI native nested AGENTS.md
+2026-12-29 | tooling | agent-lint allows 300B lines in DECISIONS.md and CI uses fetch-depth: 0 | single-line entries with ADR links exceed 200B; shallow clones disabled maintenance-due count

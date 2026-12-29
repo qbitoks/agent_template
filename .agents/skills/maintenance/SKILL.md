@@ -1,6 +1,8 @@
-# Playbook: maintenance (doc garbage collection)
-
-Trigger: agent-lint reports a file over its limit or prints "maintenance due", or docs contradict the code.
+---
+name: maintenance
+description: Run agent-doc garbage collection when agent-lint reports a file over limit, prints maintenance due, or docs contradict code.
+---
+# Skill: maintenance (doc garbage collection)
 
 1. Run `sh scripts/agent-lint.sh`; fix its errors first.
 2. **Verify against reality.** Every path and command in MAP, the Project section, STATE and module docs:
@@ -13,5 +15,5 @@ Trigger: agent-lint reports a file over its limit or prints "maintenance due", o
    - DECISIONS over the limit → archive entries that no longer constrain anything; keep foundational ones.
 6. **Promote / demote.** A rule repeated in 3+ modules → `.agents/rules/`. A root rule relevant to one
    area only → move it into that area.
-7. Run `sh scripts/agent-lint.sh --fix` (regenerates ignore files and `CLAUDE.md` stubs).
+7. Run `sh scripts/agent-lint.sh --fix` (regenerates enabled ignore files and `CLAUDE.md` stubs).
 8. Offer the commit with the subject `docs(agents): maintenance`; lint counts commits since that subject.

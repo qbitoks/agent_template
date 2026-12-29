@@ -11,7 +11,7 @@ Branch- or task-specific progress goes to the PR or issue, not here: parallel br
 - This repo is the agent template itself. A new project starts with bootstrap.
 
 ## Next steps
-1. When the user describes the project to build: run `.agents/playbooks/bootstrap.md`.
+1. When the user describes the project to build: run `.agents/skills/bootstrap/SKILL.md`.
 
 ## Known issues / blockers
 - none
