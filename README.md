@@ -33,12 +33,13 @@ CLAUDE.md, GEMINI.md      ← адаптеры: импорт @AGENTS.md (≤ 5 �
   DECISIONS.md            ← журнал решений (одна строка; merge=union — без конфликтов в параллельных ветках)
   ignore.md               ← единый список «не читать»; из него синкаются включённые ignore-файлы инструментов
   skills/                 ← Agent Skills (SKILL.md): bootstrap, new-module, maintenance, upgrade
-  rules/                  ← тематические правила (trigger: model_decision + индекс в MAP)
+  rules/                  ← тематические правила (trigger: model_decision, опц. globs: + индекс в MAP)
   templates/              ← шаблоны модульного AGENTS.md, правила, ADR
-<module>/AGENTS.md        ← правила области; читаются только при работе в ней
+<module>/AGENTS.md        ← правила области; читаются только при работе в ней (Entry points проверяет линтер)
 <module>/CLAUDE.md        ← заглушка @AGENTS.md для Claude Code (создаёт `agent-lint --fix`, если есть корневой CLAUDE.md)
-scripts/agent-lint.sh     ← проверки + генерация (--fix)
+scripts/agent-lint.sh     ← проверки + генерация (--fix), включая opt-in зеркала скиллов и path-scoped правил
 .githooks/pre-commit, .github/workflows/agent-lint.yml   ← линтер перед коммитом и в CI
+tests/agent-lint.test.sh, .github/workflows/template-ci.yml  ← кросс-ОС самотесты шаблона (удаляются при bootstrap)
 ```
 
 ## Кто что читает
@@ -73,9 +74,14 @@ scripts/agent-lint.sh     ← проверки + генерация (--fix)
 ## Проверка
 
 ```bash
-sh scripts/agent-lint.sh          # проверить
-sh scripts/agent-lint.sh --fix    # перегенерировать включённые ignore-файлы и заглушки CLAUDE.md, затем проверить
+sh scripts/agent-lint.sh          # проверить (лимиты, ссылки, Entry points, ADR, адаптеры, состояние)
+sh scripts/agent-lint.sh --fix    # перегенерировать включённые ignore-файлы, заглушки и opt-in зеркала
+sh tests/agent-lint.test.sh       # регрессионные тесты линтера (в самом шаблоне)
 ```
+
+**Opt-in зеркала (`--fix` не создаёт их сам, а синкает только при наличии папки и не трогает ручные файлы):**
+- Нативные slash-скиллы в Claude Code (`/bootstrap`, `/maintenance`…): `mkdir -p .claude/skills && sh scripts/agent-lint.sh --fix`.
+- Автоподгрузка правил по `globs:` из `.agents/rules/*.md`: создайте нужные папки `.claude/rules/`, `.cursor/rules/` или `.github/instructions/` и запустите `--fix`.
 
 - **Windows / PowerShell:** `sh` обычно нет в PATH → `& "$env:ProgramFiles\Git\bin\sh.exe" scripts/agent-lint.sh`
   или Git Bash. Хук pre-commit работает и так: git запускает хуки своим `sh`.

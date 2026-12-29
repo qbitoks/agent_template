@@ -19,5 +19,6 @@ description: Pull agent-infrastructure updates from the upstream agent_template 
 6. `.agents/ignore.md`, `.gitignore`, `.gitattributes`, `.editorconfig`, `.claude/settings.json`
    (if kept): merge new upstream lines by hand.
 7. Never overwrite project-owned files: STATE, MAP, DECISIONS, module docs, custom rules/skills, README.
+   Skip template-only self-tests (tests/agent-lint.test.sh, .github/workflows/template-ci.yml).
 8. Run `sh scripts/agent-lint.sh --fix`; fix errors. Add a DECISIONS line: upgraded to template <version>.
    Offer the commit `docs(agents): upgrade template to <version>`.
